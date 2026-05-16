@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import Navbar from './components/Navbar';
 import { Code, BookOpen, CheckCircle, Zap } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function Home() {
   return (
@@ -17,39 +18,54 @@ export default function Home() {
           background: 'radial-gradient(circle at center, var(--bg-secondary) 0%, var(--bg-primary) 100%)'
         }}>
           <div className="container">
-            <h1 style={{
-              fontSize: '3.5rem',
-              fontWeight: 800,
-              lineHeight: 1.2,
-              marginBottom: '1.5rem',
-              letterSpacing: '-0.02em'
-            }}>
+            <motion.h1 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              style={{
+                fontSize: '3.5rem',
+                fontWeight: 800,
+                lineHeight: 1.2,
+                marginBottom: '1.5rem',
+                letterSpacing: '-0.02em'
+              }}
+            >
               Write great docs,<br />
               <span style={{ color: 'var(--accent)' }}>one challenge at a time.</span>
-            </h1>
+            </motion.h1>
             
-            <p style={{
-              fontSize: '1.25rem',
-              color: 'var(--text-secondary)',
-              maxWidth: '600px',
-              margin: '0 auto 2.5rem',
-              lineHeight: 1.6
-            }}>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              style={{
+                fontSize: '1.25rem',
+                color: 'var(--text-secondary)',
+                maxWidth: '600px',
+                margin: '0 auto 2.5rem',
+                lineHeight: 1.6
+              }}
+            >
               The first practice platform for technical writers. Sharpen your skills with real-world scenarios, get instant AI feedback, and build your portfolio.
-            </p>
+            </motion.p>
 
-            <div style={{
-              display: 'flex',
-              gap: '1rem',
-              justifyContent: 'center'
-            }}>
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              style={{
+                display: 'flex',
+                gap: '1rem',
+                justifyContent: 'center'
+              }}
+            >
               <Link href="/challenges" className="btn-primary" style={{ fontSize: '1.125rem' }}>
                 Start Practicing
               </Link>
               <Link href="#features" className="btn-secondary" style={{ fontSize: '1.125rem' }}>
                 How it works
               </Link>
-            </div>
+            </motion.div>
           </div>
         </section>
 
@@ -96,22 +112,19 @@ export default function Home() {
 
 function FeatureCard({ icon, title, description }) {
   return (
-    <div style={{
-      background: 'var(--bg-card)',
-      border: '1px solid var(--border)',
-      borderRadius: '1rem',
-      padding: '2rem',
-      transition: 'transform 0.2s, border-color 0.2s',
-      cursor: 'default'
-    }}
-    onMouseOver={(e) => {
-      e.currentTarget.style.transform = 'translateY(-4px)';
-      e.currentTarget.style.borderColor = 'var(--border-hover)';
-    }}
-    onMouseOut={(e) => {
-      e.currentTarget.style.transform = 'translateY(0)';
-      e.currentTarget.style.borderColor = 'var(--border)';
-    }}
+    <motion.div 
+      whileHover={{ y: -4, borderColor: 'var(--border-hover)' }}
+      initial={{ opacity: 0, scale: 0.95 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.3 }}
+      style={{
+        background: 'var(--bg-card)',
+        border: '1px solid var(--border)',
+        borderRadius: '1rem',
+        padding: '2rem',
+        cursor: 'default'
+      }}
     >
       <div style={{
         background: 'var(--bg-elevated)',
@@ -139,6 +152,6 @@ function FeatureCard({ icon, title, description }) {
       }}>
         {description}
       </p>
-    </div>
+    </motion.div>
   );
 }
