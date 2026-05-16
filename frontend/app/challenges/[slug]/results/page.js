@@ -125,6 +125,10 @@ export default function ResultsPage({ params }) {
     );
   }
 
+  if (!evaluation) {
+    return null;
+  }
+
   const scorePercentage = (evaluation.score / evaluation.max_score) * 100;
   let scoreColor = 'var(--hard)';
   if (scorePercentage >= 80) scoreColor = 'var(--easy)';
