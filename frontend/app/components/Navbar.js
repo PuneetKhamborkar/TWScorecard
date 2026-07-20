@@ -100,14 +100,9 @@ export default function Navbar() {
               </button>
             </div>
           ) : (
-            <>
-              <Link href="/login" className="btn-secondary" style={{ padding: '0.5rem 1rem' }}>
-                Log in
-              </Link>
-              <Link href="/signup" className="btn-primary" style={{ padding: '0.5rem 1rem' }}>
-                Sign up
-              </Link>
-            </>
+            <div style={{ color: 'var(--text-secondary)', fontWeight: 500 }}>
+              Guest Mode (V1)
+            </div>
           )}
         </div>
 
@@ -166,23 +161,8 @@ export default function Navbar() {
               </button>
             </>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginTop: '0.5rem' }}>
-              <Link 
-                href="/login" 
-                onClick={() => setIsOpen(false)}
-                className="btn-secondary" 
-                style={{ textAlign: 'center', width: '100%' }}
-              >
-                Log in
-              </Link>
-              <Link 
-                href="/signup" 
-                onClick={() => setIsOpen(false)}
-                className="btn-primary" 
-                style={{ textAlign: 'center', width: '100%' }}
-              >
-                Sign up
-              </Link>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginTop: '0.5rem', color: 'var(--text-secondary)', textAlign: 'center', fontWeight: 500 }}>
+              Guest Mode (V1)
             </div>
           )}
         </div>

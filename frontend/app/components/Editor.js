@@ -5,6 +5,7 @@ import MonacoEditor from '@monaco-editor/react';
 export default function Editor({ value, onChange, language = 'markdown', height = '400px' }) {
   return (
     <div style={{ 
+      height: height,
       border: '1px solid var(--border)', 
       borderRadius: '0.5rem', 
       overflow: 'hidden'
@@ -12,7 +13,7 @@ export default function Editor({ value, onChange, language = 'markdown', height 
       <MonacoEditor
         height={height}
         language={language}
-        theme="vs-dark"
+        theme="light"
         value={value}
         onChange={onChange}
         options={{

@@ -57,11 +57,6 @@ Rewrite this error message so that a non-technical user understands what went wr
   }, [slug]);
 
   const handleSubmit = async () => {
-    if (!user) {
-      alert('You must be logged in to submit.');
-      router.push('/login');
-      return;
-    }
     if (!answer.trim()) {
       alert('Answer cannot be empty.');
       return;
@@ -72,7 +67,7 @@ Rewrite this error message so that a non-technical user understands what went wr
       // In Day 4 we will integrate real scoring. 
       // For now, we save the submission and navigate to results.
       const submissionData = {
-        user: user.id,
+        user: user ? user.id : 'guest',
         challenge: challenge.id,
         answer_md: answer,
         scoring_method: 'ai',
