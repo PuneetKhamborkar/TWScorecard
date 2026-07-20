@@ -9,6 +9,44 @@ import ProgressBar from '../components/ProgressBar';
 import BadgeCard from '../components/BadgeCard';
 import { Target, Flame, Trophy, Calendar } from 'lucide-react';
 
+function calculateStreak(submissions) {
+  if (!submissions || submissions.length === 0) return 0;
+  const dates = submissions.map(sub => {
+    const d = new Date(sub.created);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  });
+  const uniqueDates = Array.from(new Set(dates)).sort().reverse();
+  if (uniqueDates.length === 0) return 0;
+  
+  const today = new Date();
+  const formatLocalDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const todayStr = formatLocalDate(today);
+  
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const yesterdayStr = formatLocalDate(yesterday);
+  
+  const latestDate = uniqueDates[0];
+  if (latestDate !== todayStr && latestDate !== yesterdayStr) {
+    return 0;
+  }
+  
+  let streak = 1;
+  let currentDate = new Date(latestDate);
+  for (let i = 1; i < uniqueDates.length; i++) {
+    const prevDate = new Date(currentDate);
+    prevDate.setDate(prevDate.getDate() - 1);
+    const prevDateStr = formatLocalDate(prevDate);
+    if (uniqueDates[i] === prevDateStr) {
+      streak++;
+      currentDate = prevDate;
+    } else {
+      break;
+    }
+  }
+  return streak;
+}
+
 export default function Profile() {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
@@ -56,20 +94,20 @@ export default function Profile() {
 
   if (!user) return null;
 
-  // Level Logic (Mocked logic for v1)
-  const userXP = user.xp || 145; // using fallback data if user.xp is undefined
+  // Level Logic
+  const userXP = user.xp ?? 0;
   const level = Math.floor(userXP / 100) + 1;
   const xpCurrentLevel = userXP % 100;
   const xpNextLevel = 100;
   
-  const streak = user.streak || 3;
+  const streak = calculateStreak(submissions);
 
   return (
     <>
       <Navbar />
       <main className="container" style={{ padding: '3rem 1.5rem' }}>
         
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: '3rem', alignItems: 'start' }}>
+        <div className="profile-grid">
           
           {/* Main Column */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
@@ -127,9 +165,9 @@ export default function Profile() {
                 Badges & Achievements
               </h2>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1rem' }}>
-                <BadgeCard name="First Step" description="Completed your first challenge." icon="👶" earned={true} />
+                <BadgeCard name="First Step" description="Completed your first challenge." icon="👶" earned={submissions.length > 0} />
                 <BadgeCard name="3-Day Streak" description="Practiced 3 days in a row." icon="🔥" earned={streak >= 3} />
-                <BadgeCard name="API Master" description="Scored 10/10 on an API docs challenge." icon="🔌" earned={false} />
+                <BadgeCard name="API Master" description="Scored full points on an API docs challenge." icon="🔌" earned={submissions.some(sub => sub.expand?.challenge?.category === 'api_docs' && sub.score >= sub.max_score)} />
                 <BadgeCard name="Centurion" description="Earned 100 XP total." icon="💯" earned={userXP >= 100} />
               </div>
             </section>

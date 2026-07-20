@@ -82,8 +82,41 @@ export default function ResultsPage({ params }) {
         const evalData = await res.json();
         setEvaluation(evalData);
 
-        // Optional: Save final scored submission back to PocketBase here
+        // Save final scored submission back to PocketBase here
+        try {
+          await pb.collection('submissions').create({
+            user: subData.user,
+            challenge: ch.id,
+            answer_md: subData.answer_md,
+            scoring_method: 'ai',
+            score: evalData.score,
+            max_score: evalData.max_score,
+            feedback: evalData.feedback
+          });
 
+          // Update user's XP if they scored >= 80%
+          const scorePercentage = (evalData.score / evalData.max_score) * 100;
+          if (scorePercentage >= 80) {
+            // Check if they already solved this challenge successfully
+            const existing = await pb.collection('submissions').getList(1, 1, {
+              filter: `user="${subData.user}" && challenge="${ch.id}" && score >= ${evalData.max_score * 0.8}`
+            });
+
+            // If this is the first successful solve (or 1 because we just created one)
+            if (existing.totalItems <= 1) {
+              const currentUser = await pb.collection('users').getOne(subData.user);
+              const updatedUser = await pb.collection('users').update(subData.user, {
+                xp: (currentUser.xp || 0) + (ch.xp_reward || 10)
+              });
+              // Sync AuthStore so that navbar changes immediately
+              if (pb.authStore.model && pb.authStore.model.id === subData.user) {
+                pb.authStore.save(pb.authStore.token, updatedUser);
+              }
+            }
+          }
+        } catch (dbErr) {
+          console.error("Failed to save submission or update user XP:", dbErr);
+        }
       } catch (err) {
         console.error(err);
         setError(err.message || 'An error occurred during evaluation.');

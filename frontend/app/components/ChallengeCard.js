@@ -50,21 +50,34 @@ export default function ChallengeCard({ challenge }) {
 
       <div style={{
         display: 'flex',
-        gap: '1rem',
-        fontSize: '0.875rem',
+        flexWrap: 'wrap',
+        gap: '0.75rem',
+        fontSize: '0.8125rem',
         color: 'var(--text-secondary)',
-        marginBottom: '1.5rem'
+        marginBottom: '1.5rem',
+        alignItems: 'center'
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-          <Award size={16} />
-          {challenge.xp_reward} XP
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', background: 'var(--bg-elevated)', padding: '0.25rem 0.5rem', borderRadius: '0.25rem', color: 'var(--xp)', fontWeight: 600 }}>
+          <Award size={14} />
+          <span>{challenge.xp_reward} XP</span>
         </div>
         {challenge.time_limit_sec > 0 && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-            <Clock size={16} />
-            {Math.round(challenge.time_limit_sec / 60)} mins
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', background: 'var(--bg-elevated)', padding: '0.25rem 0.5rem', borderRadius: '0.25rem' }}>
+            <Clock size={14} />
+            <span>{Math.round(challenge.time_limit_sec / 60)} mins</span>
           </div>
         )}
+        <div style={{ 
+          fontSize: '0.75rem', 
+          background: 'var(--accent-muted)', 
+          color: 'var(--accent)', 
+          padding: '0.25rem 0.5rem', 
+          borderRadius: '0.25rem',
+          textTransform: 'uppercase',
+          fontWeight: 600
+        }}>
+          {challenge.category?.replace('_', ' ')}
+        </div>
       </div>
 
       <div style={{ marginTop: 'auto' }}>

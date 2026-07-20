@@ -24,7 +24,7 @@ The JSON must follow this exact schema:
     {
       "criterion": "<the text of the criterion>",
       "points_earned": <number of points earned for this criterion>,
-      "comment": "<short explanation of why points were awarded or deducted>"
+      "comment": "<under 15 words explanation of why points were awarded or deducted>"
     }
   ]
 }`;
